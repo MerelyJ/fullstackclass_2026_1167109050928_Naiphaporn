@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Profile</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #100e18;
+            color: white;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1c1829;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            color: #b794ff;
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            margin-left: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        nav button:hover {
+            color: #b794ff;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            padding: 50px 10%;
+            min-height: 85vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Profile */
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .profile img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #a879ff;
+        }
+
+        .profile h1 {
+            font-size: 36px;
+            color: #c5a7ff;
+            margin-bottom: 15px;
+        }
+
+        .profile p {
+            line-height: 2;
+            color: #ccc;
+        }
+
+        .section-title {
+            color: #c5a7ff;
+            margin: 30px 0 20px;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #211c30;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #39304c;
+        }
+
+        .card h3 {
+            color: #c5a7ff;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        /* Contact */
+        .contact-box {
+            max-width: 650px;
+            margin: auto;
+            background: #211c30;
+            padding: 35px;
+            border-radius: 15px;
+        }
+
+        .contact-box h1 {
+            text-align: center;
+            color: #c5a7ff;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #51456c;
+            background: #15121e;
+            color: white;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #b794ff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #9565e8;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #7949d0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #1c1829;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>MY PROFILE</h2>
+        <div>
+            <button onclick="showPage('home')">หน้าประวัติส่วนตัว</button>
+            <button onclick="showPage('contact')">ติดต่อ</button>
+        </div>
+    </nav>
+
+    <!-- หน้าแรก -->
+    <div id="home" class="page active">
+
+        <div class="profile">
+            <img src="2.png" alt="รูปประจำตัว">
+
+            <div>
+                <h1>สวัสดีค่ะ ฉันชื่อ นางสาวนัยน์ปพร ไชยแสง</h1>
+                <p>ชื่อเล่น : ซี</p>
+                <p>อายุ : 21 ปี</p>
+                <p>สาขาวิชา : วิทยาการคอมพิวเตอร์</p>
+                <p>คณะ : วิทยาศาสตร์และเทคโนโลยี</p>
+                <p>มหาวิทยาลัย : เทคโนโลยีราชมงคลธัญบุรี</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">เกี่ยวกับฉัน (About Me)</h2>
+        <div class="card">
+            <p>
+                ฉันเป็นนักศึกษาที่มีความสนใจด้านเทคโนโลยี
+                การเขียนโปรแกรม และการพัฒนาเว็บไซต์
+                ชอบเรียนรู้สิ่งใหม่ ๆ และพัฒนาทักษะของตนเองอยู่เสมอ
+            </p>
+        </div>
+
+        <h2 class="section-title">ความสามารถ (Skills)</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3>HTML</h3>
+                <p>การสร้างโครงสร้างเว็บไซต์</p>
+            </div>
+            <div class="card">
+                <h3>CSS</h3>
+                <p>การออกแบบและตกแต่งเว็บไซต์</p>
+            </div>
+            <div class="card">
+                <h3>JavaScript</h3>
+                <p>การเพิ่มลูกเล่นและการทำงานให้เว็บไซต์</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">งานอดิเรก (Hobbies)</h2>
+        <div class="card">
+            <p>🎮 เล่นเกม</p>
+            <p>💻 เรียนรู้การเขียนโปรแกรม</p>
+            <p>🎵 ฟังเพลง</p>
+            <p>📷 ถ่ายภาพ</p>
+        </div>
+
+    </div>
+
+    <div id="contact" class="page">
+
+        <div class="contact-box">
+            <h1>Contact Me</h1>
+
+            <form id="contactForm">
+
+                <div class="form-group">
+                    <label>ชื่อ - นามสกุล</label>
+                    <input type="text" id="fullname" placeholder="กรอกชื่อและนามสกุล">
+                </div>
+
+                <div class="form-group">
+                    <label>อีเมล</label>
+                    <input type="email" id="email" placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>เบอร์โทรศัพท์</label>
+                    <input type="tel" id="phone" placeholder="กรอกเบอร์โทรศัพท์">
+                </div>
+
+                <div class="form-group">
+                    <label>หัวข้อ</label>
+                    <input type="text" id="subject" placeholder="กรอกหัวข้อที่ต้องการติดต่อ">
+                </div>
+
+                <div class="form-group">
+                    <label>ข้อความ</label>
+                    <textarea id="message" placeholder="กรอกข้อความของคุณ"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    ส่งข้อความ
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 My Personal Profile Website</p>
+    </footer>
+
+    <script>
+
+        function showPage(pageName) {
+
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            document.getElementById(pageName).classList.add('active');
+
+        }
+
+        document.getElementById("contactForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const fullname = document.getElementById("fullname").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const phone = document.getElementById("phone").value.trim();
+                const subject = document.getElementById("subject").value.trim();
+                const message = document.getElementById("message").value.trim();
+
+                if (
+                    fullname === "" ||
+                    email === "" ||
+                    phone === "" ||
+                    subject === "" ||
+                    message === ""
+                ) {
+
+                    alert("กรุณากรอกข้อมูลให้ครบทุกช่อง!");
+
+                } else {
+
+                    alert("ส่งข้อความเสร็จสิ้น");
+
+                    document.getElementById("contactForm").reset();
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>
